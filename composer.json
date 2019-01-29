@@ -3,7 +3,7 @@
     "type": "library",
     "description": "weichat library.",
     "require": {
-        "guzzlehttp/guzzle": "^6.3",
+        "guzzlehttp/guzzle": "^6.3"
     },
     "autoload": {
         "psr-4": {
