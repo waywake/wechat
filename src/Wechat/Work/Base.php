@@ -24,7 +24,13 @@ class Base
     {
         $uri = new Uri($uri);
         $uri = Uri::withQueryValue($uri, 'access_token', $this->getAccessToken());
-        $request = new Request($method, $uri, [], \GuzzleHttp\json_encode($params));
+        if (!empty($params)) {
+            $body = \GuzzleHttp\json_encode($params);
+        } else {
+            $body = null;
+        }
+
+        $request = new Request($method, $uri, [], $body);
         return $request;
     }
 
