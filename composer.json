@@ -1,5 +1,5 @@
 {
-    "name": "paidian/weichat",
+    "name": "paidian/wechat",
     "type": "library",
     "description": "weichat library.",
     "require": {
