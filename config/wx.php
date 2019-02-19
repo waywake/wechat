@@ -10,12 +10,12 @@ return [
         'agents' => [
             'notify' => [
                 'id' => '1000015',
-                'secret' => 'zH3N1fwrECl913R1r17MjDiNhMKSlJf2P3tSXmk_YG0',
+                'secret' => env('WECHAT_WORK_NOTIFY_SECRET'),
             ],
-//            'miniprogram' => [
-//                'id' => '',
-//                'secret' => '',
-//            ],
+            'miniprogram' => [
+                'id' => '1000023',
+                'secret' => env('WECHAT_WORK_MINI_PROGRAM_SECRET'),
+            ],
 //            'contact' => [
 //                'id' => '',
 //                'secret' => '',
