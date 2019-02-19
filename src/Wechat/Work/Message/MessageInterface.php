@@ -19,18 +19,46 @@ abstract class MessageInterface
 
     protected $params;
 
-    abstract public function toArray();
-
-    public function ofAgent($agentId)
+    public function toUser($user)
     {
-        $this->params['agentid'] = $agentId;
+        if (is_array($user)) {
+            $user = implode('|', $user);
+        }
+        $this->params['touser'] = $user;
         return $this;
     }
 
-    public function toUser($user)
+    public function toTag($tag)
     {
-        $this->params['touser'] = $user;
+        if (is_array($tag)) {
+            $tag = implode('|', $tag);
+        }
+        $this->params['totag'] = $tag;
         return $this;
+    }
+
+    public function toArray()
+    {
+        $params = array_merge([
+            'msgtype' => $this->type,
+            'safe' => $this->safe,
+        ], $this->params);
+
+        switch ($this->type) {
+            case self::TYPE_TEXT_CARD:
+                $params = array_merge($params, [
+                    $this->type => [
+                        'title' => $this->attr['title'],
+                        'description' => $this->attr['description'],
+                        'url' => $this->attr['url'],
+                        'btntxt' => $this->attr['btntxt'],
+                    ],
+                ]);
+                break;
+            default:
+                throw new \Exception('message type ' . $this->type . ' is not allow');
+        }
+        return $arr;
     }
 
 }

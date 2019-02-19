@@ -20,7 +20,7 @@ class Message
     public function send($msg)
     {
         $request = $this->work->transformForJsonRequest('message/send',
-            $msg->toArray());
+            $msg->toArray() + ['agentid' => $this->work->getAgentId()]);
         return $this->work->request($request);
     }
 }

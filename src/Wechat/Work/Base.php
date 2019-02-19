@@ -23,10 +23,15 @@ class Base
         ]);
     }
 
-    public function agent($name)
+    public function agent($key)
     {
-        $this->agent = $name;
+        $this->agent = $key;
         return $this;
+    }
+
+    public function getAgentId()
+    {
+        return $this->getAgentConfig()['id'];
     }
 
     public function transformForJsonRequest($uri, array $params = null)
@@ -63,12 +68,11 @@ class Base
     protected function getAccessToken()
     {
         $config = $this->getAgentConfig();
-
         //通讯录的secret没有id
-        if (isset($config['id'])) {
-            $key = 'wx_work_access_token_' . $config['key'];
+        if (!isset($config['id'])) {
+            $key = 'wx:work:access_token:' . $config['key'];
         } else {
-            $key = 'wx_work_access_token_' . $config['id'];
+            $key = 'wx:work:access_token:' . $config['id'];
         }
 
         $cache = app('cache');
