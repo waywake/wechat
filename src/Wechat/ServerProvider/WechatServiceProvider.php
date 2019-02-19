@@ -4,6 +4,7 @@ namespace Wechat\ServiceProvider;
 
 use Illuminate\Support\ServiceProvider;
 use Wechat\Work\Miniprogram;
+use Wechat\Work\Work;
 
 class WechatServiceProvider extends ServiceProvider
 {
@@ -29,16 +30,22 @@ class WechatServiceProvider extends ServiceProvider
     {
         $this->setupConfig();
         $config = config('wx');
-        if (isset($config['work'])) {
 
-            foreach ($config['work']['secrets'] as $key => $item) {
-                $this->app->singleton('wx.work.' . $key, function () use ($key) {
-                    $class = ucwords($key);
-                    return new $class ;
-                });
-            }
 
-        }
+        $this->app->singleton('wx.work', function () use ($config) {
+            return new Work($config['work']);
+        });
+
+//        if (isset($config['work'])) {
+//
+//            foreach ($config['work']['secrets'] as $key => $item) {
+//                $this->app->singleton('wx.work.' . $key, function () use ($key) {
+//                    $class = ucwords($key);
+//                    return new $class;
+//                });
+//            }
+//
+//        }
 
     }
 }

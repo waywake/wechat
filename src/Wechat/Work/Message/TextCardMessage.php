@@ -1,8 +1,10 @@
 <?php
 
-namespace Wechat\Work;
+namespace Wechat\Work\Message;
 
-class TextCardMessage extends Message
+use Wechat\Work\Message\MessageInterface;
+
+class TextCardMessage extends MessageInterface
 {
 
 
@@ -11,7 +13,6 @@ class TextCardMessage extends Message
 
     public function __construct()
     {
-        parent::__construct();
         $this->type = self::TYPE_TEXT_CARD;
     }
 

@@ -11,16 +11,25 @@ class Base
 
     protected $client;
 
-    public function __construct()
+    protected $config;
+    protected $agent;
+
+    public function __construct($config)
     {
+        $this->config = $config;
         $this->client = new Client([
             'base_uri' => 'https://qyapi.weixin.qq.com/cgi-bin/',
             'timeout' => '3',
-//            'proxy' => '3',
         ]);
     }
 
-    protected function transformForJsonRequest($method, $uri, array $params = null)
+    public function agent($name)
+    {
+        $this->agent = $name;
+        return $this;
+    }
+
+    public function transformForJsonRequest($uri, array $params = null)
     {
         $uri = new Uri($uri);
         $uri = Uri::withQueryValue($uri, 'access_token', $this->getAccessToken());
@@ -30,31 +39,50 @@ class Base
             $body = null;
         }
 
-        $request = new Request($method, $uri, [], $body);
+        $request = new Request('POST', $uri, [], $body);
         return $request;
+    }
+
+    public function transformForGetAccessToken($uri, $params)
+    {
+        $uri = new Uri($uri);
+        foreach ($params as $param) {
+            $uri = Uri::withQueryValues($uri, $params);
+        }
+
+        $request = new Request('GET', $uri, []);
+        return $request;
+    }
+
+    public function request($request)
+    {
+        $resp = $this->client->send($request);
+        return json_decode($resp->getBody(), true);
     }
 
     protected function getAccessToken()
     {
-        $corpId = 'ww9ed271946b8fc4a4';
-        $agentId = '1000015';
-        $agentSecret = 'zH3N1fwrECl913R1r17MjDiNhMKSlJf2P3tSXmk_YG0';
+        $config = $this->getAgentConfig();
+
+        //通讯录的secret没有id
+        if (isset($config['id'])) {
+            $key = 'wx_work_access_token_' . $config['key'];
+        } else {
+            $key = 'wx_work_access_token_' . $config['id'];
+        }
 
         $cache = app('cache');
-
-        $key = 'wechat_work_access_token_' . $agentId;
-
         $token = $cache->get($key);
         if ($token) {
             return $token;
         }
 
-        $url = "https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=$corpId&corpsecret=$agentSecret";
+        $request = $this->transformForGetAccessToken('gettoken', [
+            'corpid' => $config['corp_id'],
+            'corpsecret' => $config['secret']
+        ]);
 
-        $client = new Client();
-        $resp = $client->get($url);
-
-        $body = json_decode($resp->getBody(), true);
+        $body = $this->request($request);
 
         if ($body['errcode'] == 0) {
             $cache->put($key, $body['access_token'], $body['expires_in'] / 60);
@@ -62,6 +90,16 @@ class Base
         } else {
             return null;
         }
+    }
+
+    protected function getAgentConfig()
+    {
+        if (isset($this->config['agents'][$this->agent])) {
+            $config = array_merge($this->config['agents'][$this->agent], $this->config, ['key' => $this->agent]);
+            unset($config['agents']);
+            return $config;
+        }
+        return null;
     }
 
 
