@@ -6,11 +6,7 @@ use Wechat\Work\Message\MessageInterface;
 
 class TextCardMessage extends MessageInterface
 {
-
-
-    protected $type;
-    protected $attr;
-
+    
     public function __construct()
     {
         $this->type = self::TYPE_TEXT_CARD;
@@ -38,26 +34,6 @@ class TextCardMessage extends MessageInterface
     {
         $this->attr['url'] = $url;
         return $this;
-    }
-
-    public function toArray()
-    {
-        $arr = [
-            'msgtype' => $this->type,
-            $this->type => [
-                'title' => $this->attr['title'],
-                'description' => $this->attr['description'],
-                'url' => $this->attr['url'],
-                'btntxt' => $this->attr['btntxt'],
-            ],
-            'safe' => $this->safe,
-        ];
-
-        if (!empty($this->params)) {
-            $arr = array_merge($this->params, $arr);
-        }
-
-        return $arr;
     }
 
 }
