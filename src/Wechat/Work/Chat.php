@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Wechat\Work;
+namespace Wechat\Work;
+
+use Wechat\Work\Message\MessageInterface;
 
 class Chat extends Base
 {
@@ -11,6 +13,19 @@ class Chat extends Base
     {
         parent::__construct();
         $this->id = $id;
+    }
+
+    /**
+     * @param $msg MessageInterface
+     * @return mixed
+     */
+    public function send($msg)
+    {
+        $request = $this->work->transformForJsonRequest('appchat/send',
+            array_merge($msg->toArray(), [
+                'chatid' => $this->id
+            ]));
+        return $this->work->request($request);
     }
 
     public function create(array $users, $owner = null, $name = null)
