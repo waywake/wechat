@@ -21,10 +21,19 @@ class Work extends Base
 
     /**
      *  群聊接口
+     * @param string $id 群id
      */
     public function chat($id)
     {
         return new Chat($id, $this);
+    }
+
+    /**
+     * 小程序接口
+     * @return Miniprogram
+     */
+    public function miniProgram(){
+        return new Miniprogram($this);
     }
 
 }

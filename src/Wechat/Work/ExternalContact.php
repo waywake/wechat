@@ -4,7 +4,7 @@ namespace App\Wechat;
 
 use App\Wechat\Work\Base;
 
-class ExternalContact extends Base
+class ExternalContact
 {
     public function __construct()
     {

@@ -48,7 +48,7 @@ class Base
         return $request;
     }
 
-    public function transformForGetAccessToken($uri, $params)
+    public function transformForGetRequest($uri, $params)
     {
         $uri = new Uri($uri);
         foreach ($params as $param) {
@@ -81,7 +81,7 @@ class Base
             return $token;
         }
 
-        $request = $this->transformForGetAccessToken('gettoken', [
+        $request = $this->transformForGetRequest('gettoken', [
             'corpid' => $config['corp_id'],
             'corpsecret' => $config['secret']
         ]);

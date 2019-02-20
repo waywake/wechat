@@ -3,16 +3,26 @@
 namespace Wechat\Work;
 
 
-class Miniprogram extends Base
+class Miniprogram
 {
-    protected $app = 'miniprogram';
 
-    public function code2Session($type = 'authorization_code')
+    /**
+     * @var Work
+     */
+    protected $work;
+
+    public function __construct($work)
     {
-        $url = "https://qyapi.weixin.qq.com/cgi-bin/miniprogram/jscode2session?js_code=$code&grant_type=$type");
-        $request = $this->client->transformForJsonRequest($url);
-        $resp = $this->client->send($request);
-        return json_decode($resp->getBody(), true);
+        $this->work = $work;
+    }
+
+    public function code2Session($code,$type = 'authorization_code')
+    {
+        $request = $this->work->transformForGetRequest('miniprogram/jscode2session', [
+            'js_code' => $code,
+            'grant_type' => $type,
+        ]);
+        return $this->work->request($request);
     }
 
 }
