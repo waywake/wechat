@@ -4,18 +4,20 @@ namespace Wechat\Work;
 
 use Wechat\Work\Message\MessageInterface;
 
-class Chat extends Base
+class Chat
 {
 
     protected $id;
+    protected $work;
 
-    public function __construct($id = null)
+    public function __construct($id, $work)
     {
-        parent::__construct();
+        $this->work = $work;
         $this->id = $id;
     }
 
     /**
+     * 发送消息
      * @param $msg MessageInterface
      * @return mixed
      */
@@ -54,14 +56,6 @@ class Chat extends Base
     public function get($chatId)
     {
         $request = $this->transformForJsonRequest('GET', 'appchat/get?chatid=' . $chatId);
-        $resp = $this->client->send($request);
-        return json_decode($resp->getBody(), true);
-    }
-
-    public function send(Message $message)
-    {
-        $request = $this->transformForJsonRequest('POST', 'appchat/send',
-            array_merge(['chatid' => $this->id], $message->toArray()));
         $resp = $this->client->send($request);
         return json_decode($resp->getBody(), true);
     }

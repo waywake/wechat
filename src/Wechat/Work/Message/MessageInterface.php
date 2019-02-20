@@ -16,7 +16,7 @@ abstract class MessageInterface
 
     protected $type;
 
-    protected $params;
+    protected $params = [];
     protected $attr;
 
     public function toUser($user)
