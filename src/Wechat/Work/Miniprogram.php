@@ -16,7 +16,7 @@ class Miniprogram
         $this->work = $work;
     }
 
-    public function code2Session($code,$type = 'authorization_code')
+    public function code2Session($code, $type = 'authorization_code')
     {
         $request = $this->work->transformForGetRequest('miniprogram/jscode2session', [
             'js_code' => $code,
