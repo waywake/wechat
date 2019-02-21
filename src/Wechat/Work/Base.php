@@ -62,7 +62,7 @@ class Base
     public function transformForGetRequest($uri, $params)
     {
         $uri = new Uri($uri);
-        $uri = Uri::withQueryValue($uri, 'access_token', $this->getAccessToken());
+        $params['access_token'] = $this->getAccessToken();
         foreach ($params as $param) {
             $uri = Uri::withQueryValues($uri, $params);
         }
