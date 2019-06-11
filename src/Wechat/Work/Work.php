@@ -32,8 +32,18 @@ class Work extends Base
      * 小程序接口
      * @return Miniprogram
      */
-    public function miniProgram(){
+    public function miniProgram()
+    {
         return new Miniprogram($this);
+    }
+
+    /**
+     * 用户接口
+     * @return User
+     */
+    public function user()
+    {
+        return new User($this);
     }
 
 }

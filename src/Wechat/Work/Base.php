@@ -21,6 +21,7 @@ class Base
             'base_uri' => 'https://qyapi.weixin.qq.com/cgi-bin/',
             'timeout' => '3',
         ]);
+        $this->agent('default');
     }
 
     public function agent($key)
@@ -29,11 +30,21 @@ class Base
         return $this;
     }
 
+    /**
+     * 获取当前使用的agent
+     * @return mixed
+     */
     public function getAgentId()
     {
         return $this->getAgentConfig()['id'];
     }
 
+    /**
+     * POST 请求 ，传递的body为json格式
+     * @param $uri
+     * @param array|null $params
+     * @return Request
+     */
     public function transformForJsonRequest($uri, array $params = null)
     {
         $uri = new Uri($uri);
@@ -48,6 +59,12 @@ class Base
         return $request;
     }
 
+    /**
+     * GET 请求,不自动附加 access token，用于获取access token 接口
+     * @param $uri
+     * @param $params
+     * @return Request
+     */
     public function transformForAccessTokenRequest($uri, $params)
     {
         $uri = new Uri($uri);
@@ -59,6 +76,12 @@ class Base
         return $request;
     }
 
+    /**
+     * GET 请求附带上 access token
+     * @param $uri
+     * @param $params
+     * @return Request
+     */
     public function transformForGetRequest($uri, $params)
     {
         $uri = new Uri($uri);

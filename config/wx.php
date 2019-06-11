@@ -5,9 +5,13 @@ return [
      */
     'work' => [
         //企业ID
-        'corp_id' => env('WECHAT_WORK_CORP_ID','ww9ed271946b8fc4a4'),
+        'corp_id' => env('WECHAT_WORK_CORP_ID', 'ww9ed271946b8fc4a4'),
         //企业内各个应用的 secrets
         'agents' => [
+            'default' => [
+                'id' => env('WECHAT_WORK_AGENT_ID'),
+                'secret' => env('WECHAT_WORK_AGENT_SECRET'),
+            ],
             'notify' => [
                 'id' => '1000015',
                 'secret' => env('WECHAT_WORK_NOTIFY_SECRET'),
