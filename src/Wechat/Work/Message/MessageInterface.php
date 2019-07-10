@@ -67,6 +67,13 @@ abstract class MessageInterface
                     $this->type => $this->attr,
                 ]);
                 break;
+            case self::TYPE_IMAGE:
+                $params = array_merge($params, [
+                    $this->type => [
+                        'media_id' => $this->attr['media_id'],
+                    ],
+                ]);
+                break;
             default:
                 throw new \Exception('message type ' . $this->type . ' is not allow');
         }
