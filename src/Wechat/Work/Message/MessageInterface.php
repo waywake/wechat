@@ -67,6 +67,7 @@ abstract class MessageInterface
                     $this->type => $this->attr,
                 ]);
                 break;
+            case self::TYPE_FILE:
             case self::TYPE_IMAGE:
                 $params = array_merge($params, [
                     $this->type => [
