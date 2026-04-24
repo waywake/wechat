@@ -3,7 +3,6 @@
 namespace Wechat\ServiceProvider;
 
 use Illuminate\Support\ServiceProvider;
-use Wechat\Work\Miniprogram;
 use Wechat\Work\Work;
 
 class WechatServiceProvider extends ServiceProvider
@@ -17,23 +16,23 @@ class WechatServiceProvider extends ServiceProvider
     {
         $source = realpath(dirname(__DIR__) . '/../../config/wx.php');
 
-//        if ($this->app instanceof LaravelApplication && $this->app->runningInConsole()) {
-//            $this->publishes([$source => config_path('wx.php')], 'wx');
-//        } elseif ($this->app instanceof LumenApplication) {
-        $this->app->configure('wx');
-//        }
-//
+        if (method_exists($this->app, 'configure')) {
+            $this->app->configure('wx');
+        }
+
+        if ($this->app->runningInConsole() && function_exists('config_path')) {
+            $this->publishes([$source => config_path('wx.php')], 'wx');
+        }
+
         $this->mergeConfigFrom($source, 'wx');
     }
 
     public function register()
     {
         $this->setupConfig();
-        $config = config('wx');
 
-
-        $this->app->singleton('wx.work', function () use ($config) {
-            return new Work($config['work']);
+        $this->app->singleton('wx.work', function ($app) {
+            return new Work($app['config']->get('wx.work'));
         });
 
 //        if (isset($config['work'])) {

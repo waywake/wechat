@@ -60,7 +60,7 @@ class Chat
         return json_decode($resp->getBody(), true);
     }
 
-    public function update($chatId, array $add = null, array $del = null, $name = null, $owner = null)
+    public function update($chatId, ?array $add = null, ?array $del = null, $name = null, $owner = null)
     {
         $params = [
             'chatid' => $chatId,

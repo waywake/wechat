@@ -45,12 +45,12 @@ class Base
      * @param array|null $params
      * @return Request
      */
-    public function transformForJsonRequest($uri, array $params = null)
+    public function transformForJsonRequest($uri, ?array $params = null)
     {
         $uri = new Uri($uri);
         $uri = Uri::withQueryValue($uri, 'access_token', $this->getAccessToken());
         if (!empty($params)) {
-            $body = \GuzzleHttp\json_encode($params);
+            $body = json_encode($params, JSON_UNESCAPED_UNICODE);
         } else {
             $body = null;
         }

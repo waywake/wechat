@@ -1,27 +1,24 @@
 <?php
 
-namespace App\Wechat;
+namespace Wechat\Work;
 
-use App\Wechat\Work\Base;
-
-class ExternalContact
+class ExternalContact extends Base
 {
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function list($uid)
     {
-        $request = $this->transformForJsonRequest('GET', 'crm/get_external_contact_list?userid='.$uid);
-        $resp = $this->client->send($request);
-        return json_decode($resp->getBody(), true);
+        $request = $this->transformForGetRequest('crm/get_external_contact_list', [
+            'userid' => $uid,
+        ]);
+
+        return $this->request($request);
     }
 
-    public function detail($uid){
-        $request = $this->transformForJsonRequest('GET', 'crm/get_external_contact?external_userid='.$uid);
-        $resp = $this->client->send($request);
-        return json_decode($resp->getBody(), true);
-    }
+    public function detail($uid)
+    {
+        $request = $this->transformForGetRequest('crm/get_external_contact', [
+            'external_userid' => $uid,
+        ]);
 
+        return $this->request($request);
+    }
 }
